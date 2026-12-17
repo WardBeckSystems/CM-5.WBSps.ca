@@ -39,11 +39,12 @@ Hold the model number CM-5 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#scanalyzers-2](https://xtm.wbsps.ca/#scanalyzers-2).
 
-1. PUSH input key 1 to 4, with sound.
-2. WATCH the curve. The red line holds peaks.
-3. TURN the wheel to see older sound.
-4. PUSH twice on the window to see now.
-5. WATCH the screen name the loudest note.
+1. HOLD input key 1 to open the list.
+2. PICK a source with sound.
+3. WATCH the curve. The red line holds peaks.
+4. TURN the wheel to see older sound.
+5. PUSH twice on the window to see now.
+6. WATCH the screen name the loudest note.
 <!-- /made:use -->
 
 ## Controls
