@@ -12,7 +12,7 @@ To reuse it: the drawing is a plain function over a list of analysed windows. Th
 
 | Control | What it does |
 |---|---|
-| Screen | the loudest note and its frequency |
+| Screen | the loudest note and its frequency; NO INPUT when no sound comes |
 | The window | the spectrum now, 30 Hz … 16 kHz, −96 … 0 dBFS; red: the peak of the last 3 s, and a mark at the loudest frequency. Wheel: back in time, 5 minutes at most. Double click: back to now |
 
 ## Files
