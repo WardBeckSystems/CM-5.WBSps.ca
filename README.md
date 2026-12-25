@@ -69,8 +69,8 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 
 | Export | File | What it is |
 |---|---|---|
-| `hzText(hz)` | [web/CM-5.ts](web/CM-5.ts) | Gives a frequency for the red screen: 440 → "440HZ", 4210 → "4.2KHZ". |
-| `drawSpectrum(g, rows)` | [web/CM-5.ts](web/CM-5.ts) | Draws the spectrum now (filled), its peak held over the last 3 s, and a mark at the loudest note. |
+| `hertzText(hertz)` | [web/CM-5.ts](web/CM-5.ts) | Gives a frequency for the red screen: 440 → "440HZ", 4210 → "4.2KHZ". |
+| `drawSpectrum(surface, rows)` | [web/CM-5.ts](web/CM-5.ts) | Draws the spectrum now (filled), its peak held over the last 3 seconds, and a mark at the loudest note. |
 <!-- /made:hooks -->
 
 ## Build with it
@@ -79,18 +79,18 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 The example [docs/example.ts](docs/example.ts):
 
 ```ts
-// Two seconds of a 440 Hz tone, drawn as CM-5 draws its spectrum.
+// Two seconds of a 440 hertz tone, drawn as CM-5 draws its spectrum.
 import { ScanEngine } from '../../web/engine';
 import { sized } from '../../web/kit';
 import { drawSpectrum } from '../web/CM-5';
 
 const engine = new ScanEngine(); // it needs no page: it runs in a worker or a test too
 for (let at = 0; at < 96000; at += 1024) {
-  const block = Float32Array.from({ length: 1024 }, (_, i) => 0.2 * Math.sin((2 * Math.PI * 440 * (at + i)) / 48000));
+  const block = Float32Array.from({ length: 1024 }, (_, sampleIndex) => 0.2 * Math.sin((2 * Math.PI * 440 * (at + sampleIndex)) / 48000));
   engine.push(block, block, 48000); // left, right, the sample rate
 }
-const g = sized(document.querySelector('canvas')!); // null while the canvas has no size
-if (g) drawSpectrum(g, [...engine.history].reverse()); // the newest window first
+const surface = sized(document.querySelector('canvas')!); // null while the canvas has no size
+if (surface) drawSpectrum(surface, [...engine.history].reverse()); // the newest window first
 ```
 
 Build and test:
