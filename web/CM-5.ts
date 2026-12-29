@@ -2,7 +2,7 @@
 /**
  * CM-5 SPECTRUM: the spectrum now, its held peak, and the loudest note marked.
  *
- * Why: one module, one repository (CM = Code Module, software only). Used by: Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `CM-5.WBSps.ca/`.
+ * Why: one module, one repository (CM = Code Module, software only). Used by: SUB MODULE - Scanalyzers.WBSps.ca/web/index.ts (the rack), where this repository is mounted as `SUB MODULE - CM-5.WBSps.ca/`.
  */
 import { BANDS, DECIBEL_FLOOR, type AnalysisWindow } from '../../web/engine';
 import { LABEL, frequencyPosition, octaveMarks, type Surface } from '../../web/kit';
