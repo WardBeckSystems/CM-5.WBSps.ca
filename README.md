@@ -14,6 +14,55 @@ It works only while it is on the screen.
 To reuse it: the drawing is a plain function over a list of analysed windows. The analysis (`ScanEngine`) is in
 [Scanalyzers.WBSps.ca](https://github.com/WardBeckSystems/CM-1-Scanalyzers.WBSps.ca) (`web/engine.ts`), so take that repo with its modules.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### CM-5 Spectrum
+
+#### What it is for
+
+The CM-5 shows the level of each band of the sound now. Use it to find a hum, a whistle or a missing part of the range.
+
+#### How it works
+
+The page analyses the metered sound each 0.1 s in 120 bands from 30 Hz to 16 kHz. The scale is 0 to −96 dBFS with a line at each 12 dB. The red curve keeps the peak of each band for the last 3 s. The CM-6 beside it shows the same bands over time.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Loudest screen** | Shows the note and the frequency of the loudest band, or NO INPUT. |
+| 2 | **Spectrum window** | Shows the bands now, with low notes at the left. An A marks each octave, and a red upright line marks the loudest frequency. Turn the wheel to go back, and double-click to return to now. |
+
+#### How to find a hum
+
+1. Hold the key of INPUT 1 to open the list of inputs.
+2. Pick the source that you want to see.
+3. Make the source quiet: no speech and no music.
+4. Read the Loudest screen.
+5. Look for more peaks at two and three times that frequency.
+
+**Result:** A peak at 50 or 60 Hz with more peaks above it is a hum from the mains power.
+
+#### How to find the frequency of feedback
+
+1. Select the microphone or the mix as the input.
+2. Let the feedback start for a moment, then turn the level down.
+3. Turn the wheel on the Spectrum window to go back.
+4. Read the Loudest screen at the red upright line.
+
+**Result:** You know which frequency to cut in the equalizer.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The Loudest screen shows NO INPUT. | No input of the console is selected. | Hold the key of INPUT 1 and pick a source. |
+| The curve does not move, but sound plays. | The window shows the past. | Double-click the Spectrum window. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

@@ -1,0 +1,61 @@
+{
+  "modules": [
+    {
+      "model": "CM-5",
+      "name": "Spectrum",
+      "purpose": "The CM-5 shows the level of each band of the sound now. Use it to find a hum, a whistle or a missing part of the range.",
+      "works": "The page analyses the metered sound each 0.1 s in 120 bands from 30 Hz to 16 kHz. The scale is 0 to −96 dBFS with a line at each 12 dB. The red curve keeps the peak of each band for the last 3 s. The CM-6 beside it shows the same bands over time.",
+      "controls": [
+        {
+          "name": "Loudest screen",
+          "does": "Shows the note and the frequency of the loudest band, or NO INPUT.",
+          "match": [
+            ".sz-screen"
+          ]
+        },
+        {
+          "name": "Spectrum window",
+          "does": "Shows the bands now, with low notes at the left. An A marks each octave, and a red upright line marks the loudest frequency. Turn the wheel to go back, and double-click to return to now.",
+          "match": [
+            "[data-sz-hist=\"spectrum\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "find a hum",
+          "steps": [
+            "Hold the key of INPUT 1 to open the list of inputs.",
+            "Pick the source that you want to see.",
+            "Make the source quiet: no speech and no music.",
+            "Read the Loudest screen.",
+            "Look for more peaks at two and three times that frequency."
+          ],
+          "result": "A peak at 50 or 60 Hz with more peaks above it is a hum from the mains power."
+        },
+        {
+          "title": "find the frequency of feedback",
+          "steps": [
+            "Select the microphone or the mix as the input.",
+            "Let the feedback start for a moment, then turn the level down.",
+            "Turn the wheel on the Spectrum window to go back.",
+            "Read the Loudest screen at the red upright line."
+          ],
+          "result": "You know which frequency to cut in the equalizer."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The Loudest screen shows NO INPUT.",
+          "cause": "No input of the console is selected.",
+          "remedy": "Hold the key of INPUT 1 and pick a source."
+        },
+        {
+          "sign": "The curve does not move, but sound plays.",
+          "cause": "The window shows the past.",
+          "remedy": "Double-click the Spectrum window."
+        }
+      ]
+    }
+  ]
+}
